@@ -13,15 +13,8 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader
 RUN npm install && npm run build
 
-RUN mkdir -p database storage/framework/{cache,sessions,views} storage/logs
+RUN chmod +x start.sh
 
 EXPOSE 10000
 
-CMD sh -c "\
-touch database/database.sqlite && \
-php artisan key:generate --force && \
-php artisan migrate --seed --force && \
-php artisan storage:link || true && \
-php artisan config:clear && \
-php artisan cache:clear && \
-php artisan serve --host=0.0.0.0 --port=10000"
+CMD ["./start.sh"]
